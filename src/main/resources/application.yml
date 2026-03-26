@@ -1,0 +1,116 @@
+app:
+  secret: ai_career
+
+server:
+  port: 8081
+  error:
+    include-stacktrace: never
+    include-message : always
+  tomcat:
+    max-threads: 300
+
+
+spring:
+  ai:
+    ollama:
+      chat:
+        enabled: true
+        base-url: ${OLLAMA_BASE_URL}
+        model: ${OLLAMA_CHAT_MODEL}
+#        base-url: http://localhost:11434
+#        model: llama3.2:latest
+
+    agent:
+      enabled: true
+      chat:
+        tool-calling:
+          enabled: true
+
+  webflux:
+    async:
+      request-timeout: 120s
+
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${POOL_SIZE:60}
+      minimum-idle: ${MIN_IDLE:5}
+      leak-detection-threshold: ${LEAK_THRESHOLD:60000}
+      idle-timeout: ${IDLE_TIMEOUT:250000}
+      max-lifetime: ${MAX_LIFETIME:1800000}
+      validation-timeout: ${VALIDATION_TIMEOUT:5000}
+      connection-test-query: ${CONN_TEST_QUERY:SELECT 1}
+#      url: jdbc:mysql://localhost:3306/ai_project
+#      username: root
+#      password:
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+
+  security:
+    multi-http: true
+
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+twilio:
+  AccountSid: YOUR_ACCESS_ID
+  AuthToken: YOUR_ACCESS_TOKEN
+  phoneNumber: YOUR_ACCESS_NUMBER
+
+assets:
+  profile: ${CUSTOM_FOLDER}
+  resume: ${CUSTOM_FOLDER}
+
+#    profile: C:\Users
+#    resume: C:\Users
+
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          socket: DEBUG
+          cors: DEBUG
+        messaging: DEBUG
+    com.zaxxer.hikari: DEBUG
+
+
+s3:
+  url: ${S3_URL}
+#  url: https://lenv.s3.ap-south-1.amazonaws.com/
+
+weburl:
+  web-redirect: ${UI_URL}
+#  web-redirect: "https://ai.career.web.app/"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    enable:
+      all: true
+  endpoint:
+    prometheus:
+      enabled: true
+  
